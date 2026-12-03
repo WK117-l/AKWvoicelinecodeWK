@@ -48,4 +48,4 @@ for in_name in in_dir.glob('ex_cn_[0-9][0-9][0-9].mp3'):
         ])#this is where ffmpeg gets called, make sure ffmpeg is summonable first, google AI can teach you to download and install.
 #[[Category:DOUBLE CHECK NAME]]
 #[[Category:Operator audio]]
-# written and noted by Chocolina, with WuKong117 pestering on sidelines:) & making a few notes for user.
+# written and noted by Chocolina, with WuKong117 pestering on sidelines:) & making a few notes for user. Original numbering matrix provided by Curiosity
