@@ -10,15 +10,13 @@ import sys
 
 # This version of the script is for handling files for the 'operator_dialogue_cell' template , which use different numbering between repo and wiki. DOUBLE FKING CHECK THE CELL, YOU WILL THANK YOURSELF
 
-base_dir = r"~/Downloads/Storage AK voiceline" #this selects the file that contains the other folders with the mp3 files, e.g. Storage AK voiceline. You can change this to your own path, but make sure to keep the quotes and r in front of the string.
+base_dir = r"~USER/Storage AK voiceline" #this selects the file that contains the other folders with the mp3 files, e.g. Storage AK voiceline. You can change this to your own path, but make sure to keep the quotes and r in front of the string.
 op_id = sys.argv[1] # this is the folder that contains the mp3 files, e.g. CLOSURE CN.
 op_name = sys.argv[2] #follow wiki name, since this variable goes on every fkin file name. Skin name gets considered here too.
-lang = sys.argv[3] # language suffix. If set to "JP", or a falsey value, then suffix is omitted from output filename.
-# CHINESE DIALECTS REQUIRE FULL NAME: CN-Cantonese/CN-Hokkien(to be develop into full dialect list)
+outlang = sys.argv[3]  # language suffix. If set to "JP", or a falsey value, then suffix is omitted from output filename.
 
 base_dir = pathlib.Path(base_dir).expanduser() 
 in_dir = (base_dir / op_id) 
-print(f"Input directory: {in_dir}")
 out_dir = (base_dir / f"{op_name} FIN") #calls op_name variable to find the dest. folder for the output files, e.g. Closure FIN. No more manual naming. Next line makes a new folder when needed
 out_dir.mkdir(exist_ok=True, parents=True) # ensures we have an output directory by creating it if it doesn't exist.
 #Below is the mapping matrix, which translates repo mapping to 'operator_dialogue_cell' numbering. I WILL HIGHLIGHT THE LACK OF A '2' AT THE END IF I COULD.
@@ -49,10 +47,10 @@ for in_name in in_dir.glob('cn_[0-9][0-9][0-9].mp3'):
     if m:
         in_num = m.group(1)
         out_num = mapping.get(in_num, in_num)
-        if not lang or lang == 'JP': #MUST BE JP, DO NOT MODIFY, OTHERWISE WIKI GETS CONFUSED.
+        if not outlang or outlang == 'JP': #MUST BE JP, DO NOT MODIFY, OTHERWISE WIKI GETS CONFUSED.
             out_name = f"{op_name}-{out_num}.ogg"
         else:
-            out_name = f"{op_name}-{out_num}-{lang}.ogg"
+            out_name = f"{op_name}-{out_num}-{outlang}.ogg"
 
         _ = subprocess.call([
             'ffmpeg',
