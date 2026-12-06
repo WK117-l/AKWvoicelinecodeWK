@@ -3,6 +3,7 @@ import sys
 
 # The below paths for when your mp3 is like so:
 # ~/Downloads/Storage AK voiceline/CLOSURE CN/cn_001.mp3
+# The setup to process Chen the Dawnstreak's files is shown here.
 
 mode = "1" #1 for usual operators, 2 for operators with CN dialect, 3 for crossover mono-language
 op_name = "Chen the Dawnstreak"
