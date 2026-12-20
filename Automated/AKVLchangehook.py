@@ -42,7 +42,7 @@ mapping = {
     "038": "037", "042": "034",
     "043": "038", "044": "036"
 }#values that translate to themselves may be omitted, could be done in future update
-for in_name in in_dir.glob('cn_[0-9][0-9][0-9].mp3'):
+for in_name in in_dir.glob('cn_[0-9][0-9][0-9].mp3') or in_dir.glob('CN_[0-9][0-9][0-9].wav'):
     m = re.search(r'cn_(\d{3}).mp3', in_name.name)
     if m:
         in_num = m.group(1)
