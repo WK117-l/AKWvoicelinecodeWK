@@ -3,7 +3,7 @@ import sys
 processes = []
 
 mode=input("Enter 1 for default languages, 2 for CN-dialects, 3 for crossover mono-language: ")
-op_name = "Aphrissa"
+op_name = "Amiya (Guard)-In A Myriad of Universes"
 if mode == "1":
     langs = ["JP", "CN", "EN", "KR"] #add desired language here.
     outlangs= langs
@@ -20,7 +20,7 @@ else:
     sys.exit()
 cell=input("Enter the cell type: 1 for cell, 2 for cell2: ")
 for lang, outlang in zip(langs, outlangs):
-    op_id = f"Aphrissa {lang}"
+    op_id = f"Amiyaskin {lang}"
     print(f"Running for {op_id}...")
     if cell == "1":
         script=r"Automated/AKVLchangehook.py"
