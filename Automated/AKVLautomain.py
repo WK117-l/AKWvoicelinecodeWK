@@ -20,7 +20,7 @@ else:
     sys.exit()
 cell=input("Enter the cell type: 1 for cell, 2 for cell2: ")
 for lang, outlang in zip(langs, outlangs):
-    op_id = f"Amiyaskin {lang}"
+    op_id = f"Amiyaskin {lang}"# this is the folder that contains the mp3 files, e.g. CLOSURE CN.
     print(f"Running for {op_id}...")
     if cell == "1":
         script=r"Automated/AKVLchangehook.py"

@@ -10,7 +10,7 @@ import sys
 
 # This version of the script is for handling files for the 'operator_dialogue_cell' template , which use different numbering between repo and wiki. DOUBLE FKING CHECK THE CELL, YOU WILL THANK YOURSELF
 
-base_dir = r"~USER/Storage AK voiceline" #this selects the file that contains the other folders with the mp3 files, e.g. Storage AK voiceline. You can change this to your own path, but make sure to keep the quotes and r in front of the string.
+base_dir = r"C:\Storage AK voiceline" #this selects the file that contains the other folders with the mp3 files, e.g. Storage AK voiceline. You can change this to your own path, but make sure to keep the quotes and r in front of the string.
 op_id = sys.argv[1] # this is the folder that contains the mp3 files, e.g. CLOSURE CN.
 op_name = sys.argv[2] #follow wiki name, since this variable goes on every fkin file name. Skin name gets considered here too.
 outlang = sys.argv[3]  # language suffix. If set to "JP", or a falsey value, then suffix is omitted from output filename.
@@ -46,10 +46,11 @@ for in_name in in_dir.glob('CN_[0-9][0-9][0-9].wav'): #edit here to switch input
         m = re.search(r'CN_(\d{3}).wav', in_name.name)#edit here too to switch input file formats.
         if m:
             in_num = m.group(1)
+            out_num = mapping.get(in_num, in_num)
             if not outlang or outlang == 'JP': #MUST BE JP, DO NOT MODIFY, OTHERWISE WIKI GETS CONFUSED.
-                out_name = f"{op_name}-{in_num}.ogg" #AGAIN, THIS DOES NOT RENUMBER THE FILES, AS SEEN BY THE LACK OF THE BIGASS MATRIX.
+                out_name = f"{op_name}-{out_num}.ogg" #AGAIN, THIS DOES NOT RENUMBER THE FILES, AS SEEN BY THE LACK OF THE BIGASS MATRIX.
             else: #also edit these 2 to switch output file formats but wiki uses .ogg so no reason to change.
-                out_name = f"{op_name}-{in_num}-{outlang}.ogg"
+                out_name = f"{op_name}-{out_num}-{outlang}.ogg"
             _ = subprocess.call([
                     'ffmpeg',
                     '-i', str(in_name),
@@ -62,10 +63,11 @@ for in_name in in_dir.glob('cn_[0-9][0-9][0-9].mp3'): #edit here to switch input
         m = re.search(r'cn_(\d{3}).mp3', in_name.name)#edit here too to switch input file formats.
         if m:
             in_num = m.group(1)
+            out_num = mapping.get(in_num, in_num)
             if not outlang or outlang == 'JP': #MUST BE JP, DO NOT MODIFY, OTHERWISE WIKI GETS CONFUSED.
-                out_name = f"{op_name}-{in_num}.ogg" #AGAIN, THIS DOES NOT RENUMBER THE FILES, AS SEEN BY THE LACK OF THE BIGASS MATRIX.
+                out_name = f"{op_name}-{out_num}.ogg" #AGAIN, THIS DOES NOT RENUMBER THE FILES, AS SEEN BY THE LACK OF THE BIGASS MATRIX.
             else: #also edit these 2 to switch output file formats but wiki uses .ogg so no reason to change.
-                out_name = f"{op_name}-{in_num}-{outlang}.ogg"
+                out_name = f"{op_name}-{out_num}-{outlang}.ogg"
             _ = subprocess.call([
                 'ffmpeg',
                 '-i', str(in_name),
